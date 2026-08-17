@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nca-rs-pipeline"
+version = "0.1.0"
+description = "Рекомендательная система привлечения новых клиентов (модуль 4)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Author 1", email = "author1@example.com"},
+]
+keywords = ["recommender-systems", "clustering", "multimodal", "cold-start", "LLM"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "black>=23.0", "ruff>=0.1.0", "mypy>=1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]

@@ -1,0 +1,39 @@
+# Конфигурация для суперкомпьютера (H100, полная совокупность)
+
+mode: "supercomputer"
+
+hardware:
+  gpu: "NVIDIA H100"
+  vram_gb: 20
+  cpu_cores: 3
+  ram_gb: 16
+  use_flash_attention: true
+  use_tensorrt: true
+  torch_compile_mode: "reduce-overhead"
+  ray_nodes: 32
+
+data:
+  sampling: false
+  max_company_posts: null
+  max_user_posts: null
+  max_users: null
+
+embedding:
+  primary_model: "Qwen3-VL-Embedding-2B"
+  fallback_model: "Jina-v5-omni"
+  batch_size: 64
+  use_vpf: true
+
+video:
+  processing: "gpu"
+  use_nvenc: true
+
+clustering:
+  exhaustive_grid_search: true
+  n_clusters_range: [5, 100]
+
+llm:
+  profile_generator: "Qwen3.5-9B-Instruct"
+  trigger_generator: "o1-preview"
+  local_deployment: true
+  use_api_for_reasoning: true

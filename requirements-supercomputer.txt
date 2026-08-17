@@ -1,0 +1,19 @@
+# Зависимости для суперкомпьютера (H100, Jupyter-only)
+# Устанавливать в conda-env / venv на суперкомпьютере
+
+-r requirements.txt
+
+# Оптимизации GPU
+flash-attn>=2.5.0
+nvidia-pyindex
+nvidia-tensorrt>=8.6.0
+
+# Видео-обработка (VPF, NVIDIA Video Processing Framework)
+# Установка из исходников: https://github.com/NVIDIA/VideoProcessingFramework
+# nvidia-vpf
+
+# Компиляция моделей
+torch-tensorrt>=2.4.0
+
+# Распределенная обработка
+ray[default]>=2.38.0

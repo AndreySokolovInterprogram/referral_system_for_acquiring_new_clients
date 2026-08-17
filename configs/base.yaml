@@ -1,0 +1,40 @@
+# Базовые параметры пайплайна (общие для всех режимов)
+
+project:
+  name: "nca-rs-pipeline"
+  seed: 42
+
+embedding:
+  unified_space: true
+  encoder_only: true
+  base_weights:
+    posts: 0.70
+    subs: 0.20
+    demo: 0.10
+
+video_compression:
+  mad_threshold: 0.05
+  k_max: 32
+  target_resolution: "short_side_720"
+  codec: "h264_nvenc"
+
+clustering:
+  algorithms:
+    - agglomerative_ward
+    - agglomerative_average
+    - bayesian_gmm
+  metrics:
+    - silhouette
+    - calinski_harabasz
+    - dbcv
+
+matching:
+  similarity_metric: "cosine"
+  sparsity_max: 0.15
+  tau_quantile_alpha: 0.90
+
+interpretation:
+  k_max_segments: 20
+  coherence_threshold: 0.15
+  ngram_top_n: 20
+  delta_threshold: 0.10

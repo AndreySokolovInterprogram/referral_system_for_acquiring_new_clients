@@ -1,0 +1,42 @@
+# Конфигурация для локального развертывания (SME-режим, ограниченные ресурсы)
+
+mode: "local_sme"
+
+hardware:
+  gpu: "auto"
+  vram_gb: null
+  use_flash_attention: false
+  use_tensorrt: false
+  torch_compile_mode: null
+  ray_nodes: 1
+
+data:
+  sampling: true
+  max_company_posts: 10000      # n' <= 10^4
+  max_users: 100000             # m' <= 10^5
+  max_posts_per_user: 20
+  max_posts_per_company_group: 100
+  max_post_age_days: 365
+  max_group_age_days: 180
+
+embedding:
+  primary_model: "Jina-v5-omni"
+  fallback_model: null
+  batch_size: 8
+  use_vpf: false
+
+video:
+  processing: "cpu"
+  use_nvenc: false
+  fallback_to_frames: true
+
+clustering:
+  exhaustive_grid_search: false
+  n_clusters_range: [5, 50]
+  max_iter: 100
+
+llm:
+  profile_generator: "Llama-3.1-8B"
+  trigger_generator: "Llama-3.1-8B"
+  local_deployment: true
+  use_api_for_reasoning: false
